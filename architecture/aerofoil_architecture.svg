@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 940" width="1440" height="940" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="940" fill="#F8FAFC"/>
+
+  <!-- Header -->
+  <text x="48" y="48" font-size="24" font-weight="700" fill="#0F172A">2D Real-Time Aerofoil Fluid Simulator — System Architecture</text>
+  <text x="48" y="74" font-size="14" font-weight="400" fill="#475569">Decoupled C++23 Physics Core &amp; OpenGL / Dear ImGui Visualizer (Closed-Loop Interactive Design)</text>
+
+  <!-- ==================== ZONE 1: PHYSICS CORE ==================== -->
+  <rect x="48" y="100" width="568" height="740" rx="14" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.75" stroke-dasharray="7 5"/>
+  <text x="72" y="128" font-size="12.5" font-weight="700" letter-spacing="0.8" fill="#1D4ED8">SIMULATION CORE (C++23 — HEADLESS WORKER THREAD)</text>
+
+  <!-- Module 1: Geometry & Boundary -->
+  <g filter="url(#cardShadow)">
+    <rect x="72" y="148" width="520" height="136" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+    <path d="M 72 158 Q 72 148 82 148 L 86 148 L 86 284 L 82 284 Q 72 284 72 274 Z" fill="#2563EB"/>
+  </g>
+  <text x="100" y="176" font-size="16" font-weight="700" fill="#0F172A">1. Geometry &amp; Boundary Module</text>
+  <rect x="468" y="158" width="110" height="24" rx="12" fill="#DBEAFE"/>
+  <text x="523" y="174" font-size="11.5" font-weight="600" fill="#1E40AF" text-anchor="middle">glm / Eigen</text>
+  <text x="100" y="205" font-size="13" fill="#334155">• Parametric shape: NACA equations, .dat import, or freeform B-spline</text>
+  <text x="100" y="229" font-size="13" fill="#334155">• Live transforms: Angle of Attack (AoA), camber, chord, thickness</text>
+  <text x="100" y="253" font-size="13" fill="#334155">• Discretizes curve → boundary panels, grid solid-mask, or SDF</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="332" y1="284" x2="332" y2="322" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <rect x="342" y="293" width="204" height="20" rx="4" fill="#EFF6FF"/>
+  <text x="346" y="307" font-size="11.5" font-weight="600" fill="#1D4ED8">Boundary mask / normals / panels</text>
+
+  <!-- Module 2: Simulation State -->
+  <g filter="url(#cardShadow)">
+    <rect x="72" y="328" width="520" height="128" rx="10" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.5"/>
+    <path d="M 72 338 Q 72 328 82 328 L 86 328 L 86 456 L 82 456 Q 72 456 72 446 Z" fill="#0284C7"/>
+  </g>
+  <text x="100" y="356" font-size="16" font-weight="700" fill="#0F172A">2. Simulation State (Fluid Domain)</text>
+  <rect x="462" y="338" width="116" height="24" rx="12" fill="#E0F2FE"/>
+  <text x="520" y="354" font-size="11.5" font-weight="600" fill="#0369A1" text-anchor="middle">std::mdspan</text>
+  <text x="100" y="385" font-size="13" fill="#334155">• Contiguous buffers: velocity (u, v), pressure p, &amp; solid cell flags</text>
+  <text x="100" y="409" font-size="13" fill="#334155">• Flow parameters: freestream speed, viscosity (Re), timestep dt</text>
+  <text x="100" y="433" font-size="13" fill="#334155">• Holds current field state; re-masked whenever geometry changes</text>
+
+  <!-- Bidirectional Arrows 2 <-> 3 -->
+  <line x1="230" y1="456" x2="230" y2="496" stroke="#0D9488" stroke-width="2" marker-end="url(#arrowTeal)"/>
+  <text x="220" y="481" font-size="11.5" font-weight="600" fill="#0F766E" text-anchor="end">Read State (t)</text>
+  <line x1="434" y1="502" x2="434" y2="462" stroke="#0D9488" stroke-width="2" marker-end="url(#arrowTeal)"/>
+  <text x="444" y="481" font-size="11.5" font-weight="600" fill="#0F766E" text-anchor="start">Write State (t + dt)</text>
+
+  <!-- Module 3: Physics Solver -->
+  <g filter="url(#cardShadow)">
+    <rect x="72" y="502" width="520" height="128" rx="10" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
+    <path d="M 72 512 Q 72 502 82 502 L 86 502 L 86 630 L 82 630 Q 72 630 72 620 Z" fill="#0D9488"/>
+  </g>
+  <text x="100" y="530" font-size="16" font-weight="700" fill="#0F172A">3. Physics Solver (Stepper)</text>
+  <rect x="440" y="512" width="138" height="24" rx="12" fill="#CCFBF1"/>
+  <text x="509" y="528" font-size="11.5" font-weight="600" fill="#0F766E" text-anchor="middle">OpenMP / Eigen</text>
+  <text x="100" y="559" font-size="13" fill="#334155">• Advances Simulation State by dt (Navier-Stokes, LBM, or Panel)</text>
+  <text x="100" y="583" font-size="13" fill="#334155">• Enforces no-slip aerofoil walls &amp; far-field inflow / outflow</text>
+  <text x="100" y="607" font-size="13" fill="#334155">• Runs at stable physics sub-steps decoupled from UI framerate</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="332" y1="630" x2="332" y2="668" stroke="#7C3AED" stroke-width="2" marker-end="url(#arrowPurple)"/>
+  <rect x="342" y="639" width="180" height="20" rx="4" fill="#EFF6FF"/>
+  <text x="346" y="653" font-size="11.5" font-weight="600" fill="#6D28D9">Solved velocity &amp; pressure</text>
+
+  <!-- Module 4: Diagnostics & Derived Fields -->
+  <g filter="url(#cardShadow)">
+    <rect x="72" y="674" width="520" height="142" rx="10" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.5"/>
+    <path d="M 72 684 Q 72 674 82 674 L 86 674 L 86 816 L 82 816 Q 72 816 72 806 Z" fill="#7C3AED"/>
+  </g>
+  <text x="100" y="702" font-size="16" font-weight="700" fill="#0F172A">4. Diagnostics &amp; Derived Fields</text>
+  <rect x="442" y="684" width="136" height="24" rx="12" fill="#EDE9FE"/>
+  <text x="510" y="700" font-size="11.5" font-weight="600" fill="#5B21B6" text-anchor="middle">Post-Processing</text>
+  <text x="100" y="731" font-size="13" fill="#334155">• Derives vorticity (curl), speed magnitude, &amp; pressure coeff (Cp)</text>
+  <text x="100" y="755" font-size="13" fill="#334155">• Advects massless tracer ("smoke") particles through (u, v)</text>
+  <text x="100" y="779" font-size="13" fill="#334155">• Integrates surface forces → Lift (Cl), Drag (Cd), Moment (Cm)</text>
+
+
+  <!-- ==================== ZONE 2: THREAD BRIDGE ==================== -->
+  <rect x="668" y="100" width="196" height="740" rx="14" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.75" stroke-dasharray="7 5"/>
+  <text x="766" y="128" font-size="12.5" font-weight="700" letter-spacing="0.8" fill="#B45309" text-anchor="middle">THREAD BRIDGE</text>
+  <text x="766" y="146" font-size="11.5" fill="#92400E" text-anchor="middle">(Simulation Controller)</text>
+
+  <!-- Control Commands Card -->
+  <g filter="url(#cardShadow)">
+    <rect x="682" y="176" width="168" height="186" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5"/>
+    <rect x="682" y="176" width="168" height="32" rx="10" fill="#FEF3C7"/>
+    <rect x="682" y="198" width="168" height="10" fill="#FEF3C7"/>
+  </g>
+  <text x="766" y="198" font-size="13.5" font-weight="700" fill="#92400E" text-anchor="middle">Command Queue</text>
+  <text x="696" y="232" font-size="12.5" fill="#334155">• Drag spline nodes</text>
+  <text x="696" y="256" font-size="12.5" fill="#334155">• AoA / chord / camber</text>
+  <text x="696" y="280" font-size="12.5" fill="#334155">• Flow speed &amp; Re</text>
+  <text x="696" y="304" font-size="12.5" fill="#334155">• Load NACA / .dat</text>
+  <text x="696" y="328" font-size="12.5" fill="#334155">• Play / Pause / Reset</text>
+
+  <!-- Read-Only Snapshot Card -->
+  <g filter="url(#cardShadow)">
+    <rect x="682" y="486" width="168" height="270" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.5"/>
+    <rect x="682" y="486" width="168" height="44" rx="10" fill="#FEF3C7"/>
+    <rect x="682" y="518" width="168" height="12" fill="#FEF3C7"/>
+  </g>
+  <text x="766" y="506" font-size="13.5" font-weight="700" fill="#92400E" text-anchor="middle">Read-Only Snapshot</text>
+  <text x="766" y="523" font-size="11" font-weight="600" fill="#B45309" text-anchor="middle">(Double-Buffered Swap)</text>
+  <text x="696" y="556" font-size="12.5" fill="#334155">• 2D scalar fields:</text>
+  <text x="704" y="576" font-size="12" fill="#475569">p, vorticity, speed, Cp</text>
+  <text x="696" y="604" font-size="12.5" fill="#334155">• Velocity field (u, v)</text>
+  <text x="696" y="632" font-size="12.5" fill="#334155">• Smoke particle coords</text>
+  <text x="696" y="660" font-size="12.5" fill="#334155">• Aerofoil contour pts</text>
+  <text x="696" y="688" font-size="12.5" fill="#334155">• Live Cl, Cd, Cm</text>
+  <text x="696" y="716" font-size="12.5" fill="#334155">• Surface Cp curve</text>
+
+
+  <!-- ==================== ZONE 3: UI & VISUALIZER ==================== -->
+  <rect x="916" y="100" width="476" height="740" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="1.75" stroke-dasharray="7 5"/>
+  <text x="940" y="128" font-size="12.5" font-weight="700" letter-spacing="0.8" fill="#047857">UI &amp; VISUALIZER (MAIN THREAD — 60–144 FPS)</text>
+
+  <!-- Module 5a: Interactive UI & Telemetry -->
+  <g filter="url(#cardShadow)">
+    <rect x="940" y="148" width="428" height="234" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+    <path d="M 940 158 Q 940 148 950 148 L 954 148 L 954 382 L 950 382 Q 940 382 940 372 Z" fill="#059669"/>
+  </g>
+  <text x="966" y="176" font-size="16" font-weight="700" fill="#0F172A">5a. Controls &amp; Live Plots</text>
+  <rect x="1210" y="158" width="144" height="24" rx="12" fill="#D1FAE5"/>
+  <text x="1282" y="174" font-size="11.5" font-weight="600" fill="#065F46" text-anchor="middle">Dear ImGui + ImPlot</text>
+  <text x="966" y="208" font-size="13" fill="#334155">• Sliders for AoA, Reynolds number, &amp; freestream speed</text>
+  <text x="966" y="234" font-size="13" fill="#334155">• Geometry panel: NACA presets, .dat loader, spline mode</text>
+  <text x="966" y="260" font-size="13" fill="#334155">• Visualization toggles (colormap, smoke, LIC, vectors)</text>
+  <text x="966" y="286" font-size="13" fill="#334155">• Real-time ImPlot charts: Cl / Cd history &amp; Cp vs. chord</text>
+  <text x="966" y="312" font-size="13" fill="#334155">• Emits Control Commands on any parameter change</text>
+  <text x="966" y="352" font-size="12" font-style="italic" fill="#047857">Stateless view: never blocks on physics calculations</text>
+
+  <!-- Module 5b: OpenGL Viewport -->
+  <g filter="url(#cardShadow)">
+    <rect x="940" y="426" width="428" height="390" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+    <path d="M 940 436 Q 940 426 950 426 L 954 426 L 954 816 L 950 816 Q 940 816 940 806 Z" fill="#047857"/>
+  </g>
+  <text x="966" y="454" font-size="16" font-weight="700" fill="#0F172A">5b. Real-Time GPU Viewport</text>
+  <rect x="1202" y="436" width="152" height="24" rx="12" fill="#D1FAE5"/>
+  <text x="1278" y="452" font-size="11.5" font-weight="600" fill="#065F46" text-anchor="middle">GLFW + OpenGL 4.3+</text>
+  <text x="966" y="488" font-size="13" fill="#334155">• Uploads latest Snapshot field arrays → 2D float textures</text>
+  <text x="966" y="518" font-size="13" fill="#334155">• GLSL Shaders for crisp, hardware-accelerated rendering:</text>
+  <text x="984" y="544" font-size="12.5" fill="#475569">– Smooth bilinear colormaps (Turbo / Viridis)</text>
+  <text x="984" y="568" font-size="12.5" fill="#475569">– Line Integral Convolution (LIC) &amp; streamlines</text>
+  <text x="984" y="592" font-size="12.5" fill="#475569">– Instanced tracer ("smoke") particles &amp; vectors</text>
+  <text x="966" y="626" font-size="13" fill="#334155">• Draws anti-aliased aerofoil contour + drag handles</text>
+  <text x="966" y="654" font-size="13" fill="#334155">• Mouse hit-testing for dragging control points live</text>
+  <text x="966" y="682" font-size="13" fill="#334155">• Smooth 2D camera pan &amp; zoom (ready for 3D later)</text>
+  <text x="966" y="786" font-size="12" font-style="italic" fill="#047857">Reads latest Snapshot once per VSync frame</text>
+
+
+  <!-- ==================== CROSS-ZONE ARROWS ==================== -->
+  <!-- 5a -> Command Queue -->
+  <line x1="940" y1="226" x2="856" y2="226" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrowAmber)"/>
+  <rect x="866" y="200" width="54" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="893" y="213" font-size="11" font-weight="600" fill="#B45309" text-anchor="middle">UI edits</text>
+
+  <!-- 5b (Drag handles) -> Command Queue -->
+  <path d="M 940 468 L 900 468 L 900 314 L 856 314" fill="none" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrowAmber)"/>
+  <rect x="868" y="395" width="64" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="900" y="408" font-size="11" font-weight="600" fill="#B45309" text-anchor="middle">Node drag</text>
+
+  <!-- Command Queue -> Module 1 (Geometry) -->
+  <line x1="682" y1="226" x2="598" y2="226" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrowAmber)"/>
+  <rect x="619" y="200" width="46" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="642" y="213" font-size="11" font-weight="600" fill="#B45309" text-anchor="middle">Shape</text>
+
+  <!-- Command Queue -> Module 2 (State: Flow/Reset) -->
+  <path d="M 682 314 L 642 314 L 642 392 L 598 392" fill="none" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrowAmber)"/>
+  <rect x="608" y="340" width="68" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="642" y="353" font-size="11" font-weight="600" fill="#B45309" text-anchor="middle">Flow / Reset</text>
+
+  <!-- Module 4 (Diagnostics) -> Snapshot Buffer -->
+  <line x1="592" y1="726" x2="676" y2="726" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#arrowPurple)"/>
+  <rect x="616" y="700" width="52" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="642" y="713" font-size="11" font-weight="600" fill="#6D28D9" text-anchor="middle">Publish</text>
+
+  <!-- Snapshot Buffer -> 5b (Viewport) -->
+  <line x1="850" y1="622" x2="934" y2="622" stroke="#059669" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+  <rect x="869" y="596" width="44" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="891" y="609" font-size="11" font-weight="600" fill="#047857" text-anchor="middle">Fields</text>
+
+  <!-- Snapshot Buffer -> 5a (ImPlot Telemetry) -->
+  <path d="M 850 548 L 880 548 L 880 346 L 934 346" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+  <rect x="860" y="492" width="42" height="18" rx="4" fill="#F8FAFC"/>
+  <text x="881" y="505" font-size="11" font-weight="600" fill="#047857" text-anchor="middle">Cl/Cd</text>
+
+
+  <!-- ==================== FOOTER CALLOUT ==================== -->
+  <rect x="48" y="860" width="1344" height="54" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.25"/>
+  <text x="72" y="892" font-size="13.5" fill="#334155">
+    <tspan font-weight="700" fill="#0F172A">Why this scales: </tspan>
+    Headless CLI sweeps &amp; unit tests run Modules 1–4 directly without Module 5. Moving to 3D, GPU Compute Shaders, or a Qt 6 shell later only swaps the outer layer.
+  </text>
+</svg>
