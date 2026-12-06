@@ -1,0 +1,15 @@
+# Build outputs & FetchContent cache
+build/
+out/
+cmake-build-*/
+CMakeUserPresets.json
+compile_commands.json
+
+# IDE / Editor files
+.vscode/
+.idea/
+.cache/
+*.swp
+*.swo
+*~
+imgui.ini
